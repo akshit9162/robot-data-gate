@@ -131,3 +131,30 @@ def test_robosuite_axis_angle_beyond_pi_still_counts_as_axis_angle():
     a[:, 6] = 0.03
     f = next(x for x in check_quaternions(s) if x.feature == "observation.state")
     assert f.evidence["looks_like_axis_angle"] is True
+
+
+def test_dataset_without_standard_vector_features_is_flagged():
+    from rdgate.checks import check_standard_features
+
+    s = make_snapshot()
+    s.arrays = {"state": s.arrays["observation.state"], "actions": s.arrays["action"]}
+    f = check_standard_features(s)
+    assert f and f[0].code == "features.nonstandard" and f[0].evidence["found"] == ["actions", "state"]
+    assert not check_standard_features(make_snapshot())
+
+
+def test_lag_is_skipped_when_actions_are_deltas_not_targets():
+    s = make_snapshot(lag=3)
+    a = s.arrays["observation.state"]
+    s.arrays["action"] = np.vstack([np.diff(a, axis=0), a[-1:] * 0])  # per-step change, same names
+    assert check_lag(s) == []
+
+
+def test_bimanual_joint_prefixes_are_recognised_for_units():
+    names = [
+        f"{side}_{j}"
+        for side in ("left", "right")
+        for j in ("waist", "shoulder", "elbow", "forearm_roll", "wrist_angle", "wrist_rotate", "gripper")
+    ]
+    s = make_snapshot(robot_type="aloha", names=names)
+    assert any(f.code == "units.inferred" for f in check_units(s, REG))

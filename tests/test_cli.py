@@ -21,3 +21,12 @@ def test_cross_dataset_flags_unit_and_fps_disagreement():
     ]
     notes = cross_dataset(rows)
     assert any("units" in n for n in notes) and any("fps" in n for n in notes)
+
+
+def test_unchecked_values_are_not_disagreements():
+    base = {"registry": "franka_panda", "robot_type": "panda", "fps": 10.0, "lag_ms": None}
+    rows = [
+        {**base, "dataset": "a", "units": "-", "action_dim": None},
+        {**base, "dataset": "b", "units": "rad", "action_dim": 7},
+    ]
+    assert cross_dataset(rows) == []

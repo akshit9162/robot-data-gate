@@ -7,7 +7,7 @@ from dataclasses import dataclass
 from pathlib import Path
 
 DEFAULT_REGISTRY = Path(__file__).with_name("embodiments.toml")
-_PREFIXES = ("main_", "follower_", "robot_")
+_PREFIXES = ("main_", "follower_", "robot_", "left_", "right_")  # left_/right_: bimanual rigs
 _SUFFIXES = (".pos", "_pos", ".position")
 
 

@@ -10,7 +10,8 @@ angle_units = ["deg", "m100", "rad"]
 fps = 30
 
 [so101]
-aliases = ["so101", "so101_follower", "so-101", "so_101"]
+# "so_follower" is LeRobot's newer type for both SO-100 and SO-101; the joints are the same, so it maps here.
+aliases = ["so101", "so101_follower", "so-101", "so_101", "so_follower"]
 joints = ["shoulder_pan", "shoulder_lift", "elbow_flex", "wrist_flex", "wrist_roll", "gripper"]
 dims = [6]
 angle_units = ["deg", "m100", "rad"]
@@ -46,6 +47,6 @@ fps = 80
 [widowx]
 aliases = ["widowx", "widowx_250", "bridge"]
 joints = ["waist", "shoulder", "elbow", "forearm_roll", "wrist_angle", "wrist_rotate", "gripper"]
-dims = [7]
+dims = [7, 8]  # 8 = Bridge's end-effector state with a declared "pad" channel
 angle_units = ["rad"]
 fps = 5

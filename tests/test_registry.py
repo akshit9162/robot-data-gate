@@ -18,3 +18,11 @@ def test_canonical_joint_lookup_strips_arm_prefixes():
     assert so100.canonical_joint("main_shoulder_pan") == "shoulder_pan"
     assert so100.canonical_joint("shoulder_pan.pos") == "shoulder_pan"
     assert so100.canonical_joint("left_waist") is None
+
+
+def test_newer_lerobot_so_follower_label_resolves():
+    assert load_registry().resolve("so_follower") is not None
+
+
+def test_widowx_allows_bridge_padded_state():
+    assert 8 in load_registry().resolve("widowx").dims

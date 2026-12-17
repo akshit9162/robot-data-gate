@@ -52,7 +52,7 @@ def cross_dataset(rows: list[dict[str, Any]]) -> list[str]:
         if len(rs) < 2:
             continue
         for key in ("units", "fps", "action_dim", "robot_type"):
-            vals = sorted({str(r[key]) for r in rs})
+            vals = sorted({str(r[key]) for r in rs if r[key] not in (None, "-")})  # blank = not checked
             if len(vals) > 1:
                 notes.append(f"{robot}: {len(rs)} datasets disagree on {key}: {', '.join(vals)}")
         lags = [r["lag_ms"] for r in rs if r["lag_ms"] is not None]

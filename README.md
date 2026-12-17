@@ -63,6 +63,36 @@ model. `lerobot/droid_1.0.1`: 3 frames (200 ms at 15 fps).
 all short, have no instruction and are marked `is_episode_successful = False`. DROID 1.0.1 ships failed
 episodes on purpose, so the fix is to filter on that column, not to change the dataset.
 
+## Sweep of 20 public datasets
+
+`rdgate sweep results/datasets.txt` over 20 datasets: SO-100 and SO-101 (official and community), Koch,
+simulated ALOHA, LIBERO from four publishers, DROID, Bridge from two publishers, MetaWorld and xArm. Full table
+and findings: [results/sweep.md](results/sweep.md).
+
+Same robot, different datasets:
+
+- Five Franka datasets use three `robot_type` spellings (`Franka`, `franka`, `panda`), three frame rates
+  (10, 15, 20 fps) and two action widths (7 for end-effector deltas, 8 for DROID's joint targets).
+- `lerobot/svla_so101_pickplace` records an SO-101 as `so100_follower`.
+- Lag from command to measured state: 100 ms on all four real SO-100 datasets, 100-133 ms on the two real
+  SO-101 datasets, 33 ms on the simulated `so101_sim_blue_cube`, 20-40 ms on simulated ALOHA. The simulated
+  SO-101 lags a quarter to a third as much as the real ones.
+
+Problems in single datasets:
+
+- `lerobot/libero` and `HuggingFaceVLA/libero` name the 8-value state and the 7-value action with a single
+  name each (`["state"]`, `["actions"]`).
+- `lerobot/svla_so100_stacking`, one of the datasets SmolVLA was fine-tuned on: 5 of 56 episodes (618 of
+  22,956 frames) have a commanded action that never changes, including a full-length one (episode 39, 434
+  frames). This matches an existing report on the dataset's discussion page, which lists the same episodes.
+- `lerobot/metaworld_mt50`: the 4-value state has no names.
+- `physical-intelligence/libero` uses `state` and `actions` instead of LeRobot's `observation.state` and
+  `action`. The sweep now says so; the first sweep passed it silently because no check ran.
+
+The first sweep also had false alarms that changed the tool: a WidowX state width of 8 (Bridge declares a
+`pad` channel), and a 600 ms "lag" on Bridge, where the action is a per-step end-effector change rather than a
+target, so lag is only measured now when the action tracks the state.
+
 ## Limits
 
 - Unit inference works from value ranges. Degrees and LeRobot's -100..100 range normalisation look the same,

@@ -33,6 +33,15 @@ def _vector_features(s: Snapshot) -> list[str]:
     return [f for f in VECTOR_FEATURES if f in s.arrays]
 
 
+def check_standard_features(s: Snapshot) -> list[Finding]:
+    """Most checks key on `observation.state` and `action`; say so when a dataset uses other names."""
+    if any(f in s.arrays for f in VECTOR_FEATURES):
+        return []
+    found = sorted(k for k, v in s.arrays.items() if v.shape[1] > 1)
+    msg = f"no observation.state or action; vector features are {found}, so most checks did not run"
+    return [Finding("features.nonstandard", "medium", None, msg, {"found": found})]
+
+
 def check_robot_type(s: Snapshot, reg: Registry) -> list[Finding]:
     rt = s.info.get("robot_type")
     if not rt:
@@ -196,11 +205,20 @@ def estimate_lag(action: np.ndarray, state: np.ndarray, episode_index: np.ndarra
     return int(np.argmax(score))
 
 
+def _tracks(action: np.ndarray, state: np.ndarray, min_corr: float = 0.8) -> bool:
+    """Position targets move with the state; per-step deltas with the same names do not."""
+    a, b = action - action.mean(0), state - state.mean(0)
+    corr = (a * b).sum(0) / (np.sqrt((a * a).sum(0) * (b * b).sum(0)) + 1e-12)
+    return bool(np.nanmedian(corr) >= min_corr)
+
+
 def check_lag(s: Snapshot) -> list[Finding]:
-    """Only meaningful when action and state are the same channels (joint position control)."""
+    """Only meaningful when the action is a position target for the same channels as the state."""
     if not {"action", "observation.state"} <= s.arrays.keys():
         return []
     if s.names("action") is None or s.names("action") != s.names("observation.state"):
+        return []
+    if not _tracks(s.arrays["action"], s.arrays["observation.state"]):
         return []
     k = estimate_lag(s.arrays["action"], s.arrays["observation.state"], s.episode_index)
     ms = 1000.0 * k / s.fps if s.fps else float("nan")
@@ -273,6 +291,7 @@ def check_euler_wraps(s: Snapshot) -> list[Finding]:
 
 def run_all(s: Snapshot, reg: Registry) -> list[Finding]:
     checks: list[Callable[[], list[Finding]]] = [
+        lambda: check_standard_features(s),
         lambda: check_robot_type(s, reg),
         lambda: check_names_and_dims(s, reg),
         lambda: check_units(s, reg),

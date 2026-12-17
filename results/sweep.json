@@ -1,0 +1,845 @@
+{
+ "rows": [
+  {
+   "dataset": "lerobot/svla_so100_pickplace",
+   "robot_type": "so100",
+   "registry": "so100",
+   "fps": 30.0,
+   "state_dim": 6,
+   "action_dim": 6,
+   "units": "deg",
+   "lag_ms": 100,
+   "episodes": 50,
+   "frames": 19631,
+   "counts": {
+    "high": 0,
+    "medium": 0,
+    "low": 0,
+    "info": 3
+   },
+   "findings": [
+    {
+     "code": "units.inferred",
+     "severity": "info",
+     "feature": "observation.state",
+     "message": "observation.state joint angles look like deg; so100 allows ['deg', 'm100', 'rad']",
+     "evidence": {
+      "inferred": "deg",
+      "max_abs": 123.134765625
+     }
+    },
+    {
+     "code": "units.inferred",
+     "severity": "info",
+     "feature": "action",
+     "message": "action joint angles look like deg; so100 allows ['deg', 'm100', 'rad']",
+     "evidence": {
+      "inferred": "deg",
+      "max_abs": 123.57421875
+     }
+    },
+    {
+     "code": "lag.action_to_state",
+     "severity": "info",
+     "feature": "observation.state",
+     "message": "state follows the commanded action by 3 frame(s) (~100 ms)",
+     "evidence": {
+      "frames": 3,
+      "ms": 100.0
+     }
+    }
+   ]
+  },
+  {
+   "dataset": "lerobot/svla_so100_stacking",
+   "robot_type": "so100",
+   "registry": "so100",
+   "fps": 30.0,
+   "state_dim": 6,
+   "action_dim": 6,
+   "units": "deg",
+   "lag_ms": 100,
+   "episodes": 56,
+   "frames": 22956,
+   "counts": {
+    "high": 0,
+    "medium": 1,
+    "low": 0,
+    "info": 3
+   },
+   "findings": [
+    {
+     "code": "units.inferred",
+     "severity": "info",
+     "feature": "observation.state",
+     "message": "observation.state joint angles look like deg; so100 allows ['deg', 'm100', 'rad']",
+     "evidence": {
+      "inferred": "deg",
+      "max_abs": 127.177734375
+     }
+    },
+    {
+     "code": "units.inferred",
+     "severity": "info",
+     "feature": "action",
+     "message": "action joint angles look like deg; so100 allows ['deg', 'm100', 'rad']",
+     "evidence": {
+      "inferred": "deg",
+      "max_abs": 127.705078125
+     }
+    },
+    {
+     "code": "episode.dead",
+     "severity": "medium",
+     "feature": "action",
+     "message": "5 episode(s) with no action change",
+     "evidence": {
+      "episodes": 5,
+      "examples": [
+       20,
+       37,
+       38,
+       39,
+       55
+      ]
+     }
+    },
+    {
+     "code": "lag.action_to_state",
+     "severity": "info",
+     "feature": "observation.state",
+     "message": "state follows the commanded action by 3 frame(s) (~100 ms)",
+     "evidence": {
+      "frames": 3,
+      "ms": 100.0
+     }
+    }
+   ]
+  },
+  {
+   "dataset": "VoicAndrei/so100_kitchen",
+   "robot_type": "so100",
+   "registry": "so100",
+   "fps": 30.0,
+   "state_dim": 6,
+   "action_dim": 6,
+   "units": "deg",
+   "lag_ms": 100,
+   "episodes": 78,
+   "frames": 20100,
+   "counts": {
+    "high": 0,
+    "medium": 0,
+    "low": 0,
+    "info": 3
+   },
+   "findings": [
+    {
+     "code": "units.inferred",
+     "severity": "info",
+     "feature": "observation.state",
+     "message": "observation.state joint angles look like deg; so100 allows ['deg', 'm100', 'rad']",
+     "evidence": {
+      "inferred": "deg",
+      "max_abs": 185.44921875
+     }
+    },
+    {
+     "code": "units.inferred",
+     "severity": "info",
+     "feature": "action",
+     "message": "action joint angles look like deg; so100 allows ['deg', 'm100', 'rad']",
+     "evidence": {
+      "inferred": "deg",
+      "max_abs": 186.591796875
+     }
+    },
+    {
+     "code": "lag.action_to_state",
+     "severity": "info",
+     "feature": "observation.state",
+     "message": "state follows the commanded action by 3 frame(s) (~100 ms)",
+     "evidence": {
+      "frames": 3,
+      "ms": 100.0
+     }
+    }
+   ]
+  },
+  {
+   "dataset": "00ri/so100_battery",
+   "robot_type": "so100",
+   "registry": "so100",
+   "fps": 30.0,
+   "state_dim": 6,
+   "action_dim": 6,
+   "units": "deg",
+   "lag_ms": 100,
+   "episodes": 41,
+   "frames": 20333,
+   "counts": {
+    "high": 0,
+    "medium": 0,
+    "low": 0,
+    "info": 3
+   },
+   "findings": [
+    {
+     "code": "units.inferred",
+     "severity": "info",
+     "feature": "observation.state",
+     "message": "observation.state joint angles look like deg; so100 allows ['deg', 'm100', 'rad']",
+     "evidence": {
+      "inferred": "deg",
+      "max_abs": 189.580078125
+     }
+    },
+    {
+     "code": "units.inferred",
+     "severity": "info",
+     "feature": "action",
+     "message": "action joint angles look like deg; so100 allows ['deg', 'm100', 'rad']",
+     "evidence": {
+      "inferred": "deg",
+      "max_abs": 189.4921875
+     }
+    },
+    {
+     "code": "lag.action_to_state",
+     "severity": "info",
+     "feature": "observation.state",
+     "message": "state follows the commanded action by 3 frame(s) (~100 ms)",
+     "evidence": {
+      "frames": 3,
+      "ms": 100.0
+     }
+    }
+   ]
+  },
+  {
+   "dataset": "lerobot/svla_so101_pickplace",
+   "robot_type": "so100_follower",
+   "registry": "so100",
+   "fps": 30.0,
+   "state_dim": 6,
+   "action_dim": 6,
+   "units": "deg",
+   "lag_ms": 133,
+   "episodes": 50,
+   "frames": 11939,
+   "counts": {
+    "high": 0,
+    "medium": 0,
+    "low": 0,
+    "info": 3
+   },
+   "findings": [
+    {
+     "code": "units.inferred",
+     "severity": "info",
+     "feature": "observation.state",
+     "message": "observation.state joint angles look like deg; so100 allows ['deg', 'm100', 'rad']",
+     "evidence": {
+      "inferred": "deg",
+      "max_abs": 99.37248229980469
+     }
+    },
+    {
+     "code": "units.inferred",
+     "severity": "info",
+     "feature": "action",
+     "message": "action joint angles look like deg; so100 allows ['deg', 'm100', 'rad']",
+     "evidence": {
+      "inferred": "deg",
+      "max_abs": 100.0
+     }
+    },
+    {
+     "code": "lag.action_to_state",
+     "severity": "info",
+     "feature": "observation.state",
+     "message": "state follows the commanded action by 4 frame(s) (~133 ms)",
+     "evidence": {
+      "frames": 4,
+      "ms": 133.33333333333334
+     }
+    }
+   ]
+  },
+  {
+   "dataset": "lerobot/so101_sim_blue_cube",
+   "robot_type": "so_follower",
+   "registry": "so101",
+   "fps": 30.0,
+   "state_dim": 6,
+   "action_dim": 6,
+   "units": "deg",
+   "lag_ms": 33,
+   "episodes": 60,
+   "frames": 20102,
+   "counts": {
+    "high": 0,
+    "medium": 0,
+    "low": 0,
+    "info": 3
+   },
+   "findings": [
+    {
+     "code": "units.inferred",
+     "severity": "info",
+     "feature": "observation.state",
+     "message": "observation.state joint angles look like deg; so101 allows ['deg', 'm100', 'rad']",
+     "evidence": {
+      "inferred": "deg",
+      "max_abs": 152.94308471679688
+     }
+    },
+    {
+     "code": "units.inferred",
+     "severity": "info",
+     "feature": "action",
+     "message": "action joint angles look like deg; so101 allows ['deg', 'm100', 'rad']",
+     "evidence": {
+      "inferred": "deg",
+      "max_abs": 152.92308044433594
+     }
+    },
+    {
+     "code": "lag.action_to_state",
+     "severity": "info",
+     "feature": "observation.state",
+     "message": "state follows the commanded action by 1 frame(s) (~33 ms)",
+     "evidence": {
+      "frames": 1,
+      "ms": 33.333333333333336
+     }
+    }
+   ]
+  },
+  {
+   "dataset": "StrandsAgents/so101_arm2_fill_wrist",
+   "robot_type": "so_follower",
+   "registry": "so101",
+   "fps": 30.0,
+   "state_dim": 6,
+   "action_dim": 6,
+   "units": "deg",
+   "lag_ms": 100,
+   "episodes": 65,
+   "frames": 22621,
+   "counts": {
+    "high": 0,
+    "medium": 0,
+    "low": 0,
+    "info": 3
+   },
+   "findings": [
+    {
+     "code": "units.inferred",
+     "severity": "info",
+     "feature": "observation.state",
+     "message": "observation.state joint angles look like deg; so101 allows ['deg', 'm100', 'rad']",
+     "evidence": {
+      "inferred": "deg",
+      "max_abs": 104.0879135131836
+     }
+    },
+    {
+     "code": "units.inferred",
+     "severity": "info",
+     "feature": "action",
+     "message": "action joint angles look like deg; so101 allows ['deg', 'm100', 'rad']",
+     "evidence": {
+      "inferred": "deg",
+      "max_abs": 108.21977996826172
+     }
+    },
+    {
+     "code": "lag.action_to_state",
+     "severity": "info",
+     "feature": "observation.state",
+     "message": "state follows the commanded action by 3 frame(s) (~100 ms)",
+     "evidence": {
+      "frames": 3,
+      "ms": 100.0
+     }
+    }
+   ]
+  },
+  {
+   "dataset": "lerobot/koch_pick_place_5_lego",
+   "robot_type": "unknown",
+   "registry": null,
+   "fps": 30.0,
+   "state_dim": 6,
+   "action_dim": 6,
+   "units": "-",
+   "lag_ms": 100,
+   "episodes": 50,
+   "frames": 37972,
+   "counts": {
+    "high": 0,
+    "medium": 1,
+    "low": 0,
+    "info": 1
+   },
+   "findings": [
+    {
+     "code": "robot_type.unknown",
+     "severity": "medium",
+     "feature": null,
+     "message": "robot_type 'unknown' is not in the registry",
+     "evidence": {
+      "robot_type": "unknown"
+     }
+    },
+    {
+     "code": "lag.action_to_state",
+     "severity": "info",
+     "feature": "observation.state",
+     "message": "state follows the commanded action by 3 frame(s) (~100 ms)",
+     "evidence": {
+      "frames": 3,
+      "ms": 100.0
+     }
+    }
+   ]
+  },
+  {
+   "dataset": "aliberts/koch_tutorial",
+   "robot_type": "koch",
+   "registry": "koch",
+   "fps": 30.0,
+   "state_dim": 6,
+   "action_dim": 6,
+   "units": "deg",
+   "lag_ms": 67,
+   "episodes": 47,
+   "frames": 20081,
+   "counts": {
+    "high": 0,
+    "medium": 0,
+    "low": 0,
+    "info": 3
+   },
+   "findings": [
+    {
+     "code": "units.inferred",
+     "severity": "info",
+     "feature": "observation.state",
+     "message": "observation.state joint angles look like deg; koch allows ['deg', 'm100']",
+     "evidence": {
+      "inferred": "deg",
+      "max_abs": 178.154296875
+     }
+    },
+    {
+     "code": "units.inferred",
+     "severity": "info",
+     "feature": "action",
+     "message": "action joint angles look like deg; koch allows ['deg', 'm100']",
+     "evidence": {
+      "inferred": "deg",
+      "max_abs": 181.0546875
+     }
+    },
+    {
+     "code": "lag.action_to_state",
+     "severity": "info",
+     "feature": "observation.state",
+     "message": "state follows the commanded action by 2 frame(s) (~67 ms)",
+     "evidence": {
+      "frames": 2,
+      "ms": 66.66666666666667
+     }
+    }
+   ]
+  },
+  {
+   "dataset": "lerobot/aloha_sim_transfer_cube_human",
+   "robot_type": "aloha",
+   "registry": "aloha",
+   "fps": 50.0,
+   "state_dim": 14,
+   "action_dim": 14,
+   "units": "rad",
+   "lag_ms": 40,
+   "episodes": 50,
+   "frames": 20000,
+   "counts": {
+    "high": 0,
+    "medium": 0,
+    "low": 0,
+    "info": 3
+   },
+   "findings": [
+    {
+     "code": "units.inferred",
+     "severity": "info",
+     "feature": "observation.state",
+     "message": "observation.state joint angles look like rad; aloha allows ['rad']",
+     "evidence": {
+      "inferred": "rad",
+      "max_abs": 1.4443697929382324
+     }
+    },
+    {
+     "code": "units.inferred",
+     "severity": "info",
+     "feature": "action",
+     "message": "action joint angles look like rad; aloha allows ['rad']",
+     "evidence": {
+      "inferred": "rad",
+      "max_abs": 1.4450099468231201
+     }
+    },
+    {
+     "code": "lag.action_to_state",
+     "severity": "info",
+     "feature": "observation.state",
+     "message": "state follows the commanded action by 2 frame(s) (~40 ms)",
+     "evidence": {
+      "frames": 2,
+      "ms": 40.0
+     }
+    }
+   ]
+  },
+  {
+   "dataset": "lerobot/aloha_sim_insertion_scripted",
+   "robot_type": "aloha",
+   "registry": "aloha",
+   "fps": 50.0,
+   "state_dim": 14,
+   "action_dim": 14,
+   "units": "rad",
+   "lag_ms": 20,
+   "episodes": 50,
+   "frames": 20000,
+   "counts": {
+    "high": 0,
+    "medium": 0,
+    "low": 0,
+    "info": 3
+   },
+   "findings": [
+    {
+     "code": "units.inferred",
+     "severity": "info",
+     "feature": "observation.state",
+     "message": "observation.state joint angles look like rad; aloha allows ['rad']",
+     "evidence": {
+      "inferred": "rad",
+      "max_abs": 1.6038596630096436
+     }
+    },
+    {
+     "code": "units.inferred",
+     "severity": "info",
+     "feature": "action",
+     "message": "action joint angles look like rad; aloha allows ['rad']",
+     "evidence": {
+      "inferred": "rad",
+      "max_abs": 1.604706048965454
+     }
+    },
+    {
+     "code": "lag.action_to_state",
+     "severity": "info",
+     "feature": "observation.state",
+     "message": "state follows the commanded action by 1 frame(s) (~20 ms)",
+     "evidence": {
+      "frames": 1,
+      "ms": 20.0
+     }
+    }
+   ]
+  },
+  {
+   "dataset": "physical-intelligence/libero",
+   "robot_type": "panda",
+   "registry": "franka_panda",
+   "fps": 10.0,
+   "state_dim": null,
+   "action_dim": null,
+   "units": "-",
+   "lag_ms": null,
+   "episodes": 72,
+   "frames": 20048,
+   "counts": {
+    "high": 0,
+    "medium": 1,
+    "low": 0,
+    "info": 0
+   },
+   "findings": [
+    {
+     "code": "features.nonstandard",
+     "severity": "medium",
+     "feature": null,
+     "message": "no observation.state or action; vector features are ['actions', 'state'], so most checks did not run",
+     "evidence": {
+      "found": [
+       "actions",
+       "state"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "dataset": "lerobot/libero",
+   "robot_type": "panda",
+   "registry": "franka_panda",
+   "fps": 10.0,
+   "state_dim": 8,
+   "action_dim": 7,
+   "units": "-",
+   "lag_ms": null,
+   "episodes": 73,
+   "frames": 20331,
+   "counts": {
+    "high": 2,
+    "medium": 0,
+    "low": 0,
+    "info": 0
+   },
+   "findings": [
+    {
+     "code": "names.count",
+     "severity": "high",
+     "feature": "observation.state",
+     "message": "observation.state names 1 channels, data has 8",
+     "evidence": {}
+    },
+    {
+     "code": "names.count",
+     "severity": "high",
+     "feature": "action",
+     "message": "action names 1 channels, data has 7",
+     "evidence": {}
+    }
+   ]
+  },
+  {
+   "dataset": "HuggingFaceVLA/libero",
+   "robot_type": "panda",
+   "registry": "franka_panda",
+   "fps": 10.0,
+   "state_dim": 8,
+   "action_dim": 7,
+   "units": "-",
+   "lag_ms": null,
+   "episodes": 73,
+   "frames": 20331,
+   "counts": {
+    "high": 2,
+    "medium": 0,
+    "low": 0,
+    "info": 0
+   },
+   "findings": [
+    {
+     "code": "names.count",
+     "severity": "high",
+     "feature": "observation.state",
+     "message": "observation.state names 1 channels, data has 8",
+     "evidence": {}
+    },
+    {
+     "code": "names.count",
+     "severity": "high",
+     "feature": "action",
+     "message": "action names 1 channels, data has 7",
+     "evidence": {}
+    }
+   ]
+  },
+  {
+   "dataset": "IPEC-COMMUNITY/libero_90_no_noops_lerobot",
+   "robot_type": "franka",
+   "registry": "franka_panda",
+   "fps": 20.0,
+   "state_dim": 8,
+   "action_dim": 7,
+   "units": "-",
+   "lag_ms": null,
+   "episodes": 142,
+   "frames": 20063,
+   "counts": {
+    "high": 0,
+    "medium": 0,
+    "low": 0,
+    "info": 0
+   },
+   "findings": []
+  },
+  {
+   "dataset": "lerobot/droid_1.0.1",
+   "robot_type": "Franka",
+   "registry": "franka_panda",
+   "fps": 15.0,
+   "state_dim": 8,
+   "action_dim": 8,
+   "units": "rad",
+   "lag_ms": 200,
+   "episodes": 1074,
+   "frames": 321344,
+   "counts": {
+    "high": 0,
+    "medium": 1,
+    "low": 0,
+    "info": 3
+   },
+   "findings": [
+    {
+     "code": "units.inferred",
+     "severity": "info",
+     "feature": "observation.state",
+     "message": "observation.state joint angles look like rad; franka_panda allows ['rad']",
+     "evidence": {
+      "inferred": "rad",
+      "max_abs": 4.251850128173828
+     }
+    },
+    {
+     "code": "units.inferred",
+     "severity": "info",
+     "feature": "action",
+     "message": "action joint angles look like rad; franka_panda allows ['rad']",
+     "evidence": {
+      "inferred": "rad",
+      "max_abs": 4.37767219543457
+     }
+    },
+    {
+     "code": "episode.dead",
+     "severity": "medium",
+     "feature": "action",
+     "message": "6 episode(s) with no action change",
+     "evidence": {
+      "episodes": 6,
+      "examples": [
+       175,
+       251,
+       595,
+       786,
+       897
+      ]
+     }
+    },
+    {
+     "code": "lag.action_to_state",
+     "severity": "info",
+     "feature": "observation.state",
+     "message": "state follows the commanded action by 3 frame(s) (~200 ms)",
+     "evidence": {
+      "frames": 3,
+      "ms": 200.0
+     }
+    }
+   ]
+  },
+  {
+   "dataset": "IPEC-COMMUNITY/bridge_orig_lerobot",
+   "robot_type": "widowx",
+   "registry": "widowx",
+   "fps": 5.0,
+   "state_dim": 8,
+   "action_dim": 7,
+   "units": "-",
+   "lag_ms": null,
+   "episodes": 554,
+   "frames": 20002,
+   "counts": {
+    "high": 0,
+    "medium": 0,
+    "low": 0,
+    "info": 0
+   },
+   "findings": []
+  },
+  {
+   "dataset": "jesbu1/bridge_v2_lerobot",
+   "robot_type": "widowx",
+   "registry": "widowx",
+   "fps": 5.0,
+   "state_dim": 7,
+   "action_dim": 7,
+   "units": "-",
+   "lag_ms": null,
+   "episodes": 527,
+   "frames": 20024,
+   "counts": {
+    "high": 0,
+    "medium": 0,
+    "low": 0,
+    "info": 0
+   },
+   "findings": []
+  },
+  {
+   "dataset": "lerobot/metaworld_mt50",
+   "robot_type": "metaworld",
+   "registry": "sawyer_metaworld",
+   "fps": 80.0,
+   "state_dim": 4,
+   "action_dim": 4,
+   "units": "-",
+   "lag_ms": null,
+   "episodes": 178,
+   "frames": 20227,
+   "counts": {
+    "high": 0,
+    "medium": 1,
+    "low": 0,
+    "info": 0
+   },
+   "findings": [
+    {
+     "code": "names.missing",
+     "severity": "medium",
+     "feature": "observation.state",
+     "message": "observation.state has 4 channels and no names",
+     "evidence": {}
+    }
+   ]
+  },
+  {
+   "dataset": "lerobot/xarm_lift_medium",
+   "robot_type": "unknown",
+   "registry": null,
+   "fps": 15.0,
+   "state_dim": 4,
+   "action_dim": 4,
+   "units": "-",
+   "lag_ms": null,
+   "episodes": 800,
+   "frames": 20000,
+   "counts": {
+    "high": 0,
+    "medium": 1,
+    "low": 0,
+    "info": 0
+   },
+   "findings": [
+    {
+     "code": "robot_type.unknown",
+     "severity": "medium",
+     "feature": null,
+     "message": "robot_type 'unknown' is not in the registry",
+     "evidence": {
+      "robot_type": "unknown"
+     }
+    }
+   ]
+  }
+ ],
+ "cross_dataset": [
+  "franka_panda: 5 datasets disagree on fps: 10.0, 15.0, 20.0",
+  "franka_panda: 5 datasets disagree on action_dim: 7, 8",
+  "franka_panda: 5 datasets disagree on robot_type: Franka, franka, panda",
+  "so100: 5 datasets disagree on robot_type: so100, so100_follower",
+  "so101: action-to-state lag ranges 33-100 ms across datasets"
+ ]
+}
