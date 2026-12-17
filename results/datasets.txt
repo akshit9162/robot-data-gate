@@ -1,0 +1,26 @@
+# SO-100 / SO-101 (official and community)
+lerobot/svla_so100_pickplace
+lerobot/svla_so100_stacking
+VoicAndrei/so100_kitchen
+00ri/so100_battery
+lerobot/svla_so101_pickplace
+lerobot/so101_sim_blue_cube
+StrandsAgents/so101_arm2_fill_wrist
+# Koch
+lerobot/koch_pick_place_5_lego
+aliberts/koch_tutorial
+# ALOHA (bimanual)
+lerobot/aloha_sim_transfer_cube_human
+lerobot/aloha_sim_insertion_scripted
+# Franka: LIBERO from four publishers, and DROID
+physical-intelligence/libero
+lerobot/libero
+HuggingFaceVLA/libero
+IPEC-COMMUNITY/libero_90_no_noops_lerobot
+lerobot/droid_1.0.1
+# WidowX (Bridge) from two publishers
+IPEC-COMMUNITY/bridge_orig_lerobot
+jesbu1/bridge_v2_lerobot
+# Others
+lerobot/metaworld_mt50
+lerobot/xarm_lift_medium

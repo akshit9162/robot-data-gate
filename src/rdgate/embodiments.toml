@@ -1,0 +1,51 @@
+# One entry per physical robot. `angle_units` lists the units joint angles are known to be stored in
+# across public LeRobot datasets ("m100" = LeRobot's -100..100 range normalisation, indistinguishable
+# from degrees by range alone). `dims` lists the state/action widths seen for this robot.
+
+[so100]
+aliases = ["so100", "so100_follower", "so-100", "so_100"]
+joints = ["shoulder_pan", "shoulder_lift", "elbow_flex", "wrist_flex", "wrist_roll", "gripper"]
+dims = [6]
+angle_units = ["deg", "m100", "rad"]
+fps = 30
+
+[so101]
+aliases = ["so101", "so101_follower", "so-101", "so_101"]
+joints = ["shoulder_pan", "shoulder_lift", "elbow_flex", "wrist_flex", "wrist_roll", "gripper"]
+dims = [6]
+angle_units = ["deg", "m100", "rad"]
+fps = 30
+
+[koch]
+aliases = ["koch", "koch_follower", "koch_bimanual"]
+joints = ["shoulder_pan", "shoulder_lift", "elbow_flex", "wrist_flex", "wrist_roll", "gripper"]
+dims = [6, 12]
+angle_units = ["deg", "m100"]
+fps = 30
+
+[aloha]
+aliases = ["aloha", "aloha_sim", "trossen_ai_stationary", "aloha_stationary"]
+joints = ["waist", "shoulder", "elbow", "forearm_roll", "wrist_angle", "wrist_rotate", "gripper"]
+dims = [14]
+angle_units = ["rad"]
+fps = 50
+
+[franka_panda]
+aliases = ["panda", "franka", "franka_panda", "fr3"]
+joints = ["joint_0", "joint_1", "joint_2", "joint_3", "joint_4", "joint_5", "joint_6", "gripper"]
+dims = [7, 8]
+angle_units = ["rad"]
+
+[sawyer_metaworld]
+aliases = ["metaworld", "sawyer"]
+joints = []
+dims = [4]
+angle_units = []
+fps = 80
+
+[widowx]
+aliases = ["widowx", "widowx_250", "bridge"]
+joints = ["waist", "shoulder", "elbow", "forearm_roll", "wrist_angle", "wrist_rotate", "gripper"]
+dims = [7]
+angle_units = ["rad"]
+fps = 5
